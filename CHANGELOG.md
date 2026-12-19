@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.8] - 2026-12-19
+
+### Changed
+
+* Updated to Rocket 0.6.0-rc.1
+
+### Security
+
+* Updated dependencies; fixes security advisories:
+  - [RUSTSEC-2026-0347](https://rustsec.org/advisories/RUSTSEC-2026-0347.html)
+  - [RUSTSEC-2026-0348](https://rustsec.org/advisories/RUSTSEC-2026-0346.html)
+  - [RUSTSEC-2026-0382](https://rustsec.org/advisories/RUSTSEC-2026-0382.html)
+  - [RUSTSEC-2026-0383](https://rustsec.org/advisories/RUSTSEC-2026-0381.html)
+  - [RUSTSEC-2026-0486](https://rustsec.org/advisories/RUSTSEC-2026-0486.html)
+  - [RUSTSEC-2026-0523](https://rustsec.org/advisories/RUSTSEC-2026-0523.html)
+  - [RUSTSEC-2026-0524](https://rustsec.org/advisories/RUSTSEC-2026-0522.html)
+  - [RUSTSEC-2026-0538](https://rustsec.org/advisories/RUSTSEC-2026-0538.html)
+  - [RUSTSEC-2026-0594](https://rustsec.org/advisories/RUSTSEC-2026-0594.html)
+  - [RUSTSEC-2026-0649](https://rustsec.org/advisories/RUSTSEC-2026-0649.html)
+  - [RUSTSEC-2026-0650](https://rustsec.org/advisories/RUSTSEC-2026-0650.html)
+  - [RUSTSEC-2026-0659](https://rustsec.org/advisories/RUSTSEC-2026-0659.html)
+
+
 ## [0.5.7] - 2026-03-14
 
 ### Changed
@@ -219,6 +242,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Initial release.
 
 [Unreleased]: https://git.luon.net/paul/podbringer/compare/v0.5.7...HEAD
+[0.5.8]: https://git.luon.net/paul/podbringer/compare/v0.5.7..v0.5.8
 [0.5.7]: https://git.luon.net/paul/podbringer/compare/v0.5.6..v0.5.7
 [0.5.6]: https://git.luon.net/paul/podbringer/compare/v0.5.5..v0.5.6
 [0.5.5]: https://git.luon.net/paul/podbringer/compare/v0.5.4..v0.5.5
