@@ -10,6 +10,7 @@ use cached::macros::cached;
 use chrono::{DateTime, Utc};
 use reqwest::Url;
 use rocket::serde::Deserialize;
+use rocket::trace::info;
 use youtube_dl::{YoutubeDl, YoutubeDlOutput};
 
 use super::{Channel, Enclosure, Item};
@@ -49,7 +50,7 @@ impl super::Backend for Backend {
         let mut user_url = Url::parse(API_BASE_URL).expect("URL can always be parsed");
         user_url.set_path(channel_id);
 
-        println!("⏬ Retrieving user {channel_id} from {user_url}...");
+        info!("⏬ Retrieving user {channel_id} from {user_url}...");
         let user = fetch_user(user_url).await?;
 
         // The items of a channel are the user's cloudcasts.
@@ -57,7 +58,7 @@ impl super::Backend for Backend {
         let mut offset = 0;
         let mut cloudcasts_url = Url::parse(API_BASE_URL).expect("URL can always be parsed");
         cloudcasts_url.set_path(&format!("{channel_id}/cloudcasts/"));
-        println!("⏬ Retrieving cloudcasts of user {channel_id} from {cloudcasts_url}...");
+        info!("⏬ Retrieving cloudcasts of user {channel_id} from {cloudcasts_url}...");
 
         set_paging_query(&mut cloudcasts_url, limit, offset);
         let mut cloudcasts = Vec::with_capacity(50); // The initial limit
@@ -299,7 +300,7 @@ async fn retrieve_redirect_url(download_key: &str) -> Result<String> {
     let mut url = Url::parse(FILES_BASE_URL).expect("URL can always be parsed");
     url.set_path(download_key);
 
-    println!("🌍 Determining direct URL for {download_key}...");
+    info!("🌍 Determining direct URL for {download_key}...");
     // Select the well-supported, almost always available MP4 container format that is directly
     // available (so no HLS or DASH). This unfortunately does reduce the bitrate to 64 kbps.
     let output = YoutubeDl::new(url).format("http").run_async().await?;

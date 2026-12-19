@@ -643,6 +643,7 @@ checksum = "9a31d2a3fbaaeb2af2368bbdd904aa8e812d3c04a1ee10d3171f52d556e5d0a3"
 dependencies = [
  "futures-channel",
  "futures-core",
+ "futures-executor",
  "futures-io",
  "futures-sink",
  "futures-task",
@@ -664,6 +665,17 @@ name = "futures-core"
 version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "92d699e522242e69e3003b94ecc1f960f3a5e015aa7c5d7486e65ad01dd94f5e"
+
+[[package]]
+name = "futures-executor"
+version = "0.3.34"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "031b47cf1a3c6cc8bc2fc76cd437f521619387907d469316e7c0bc278f1f5432"
+dependencies = [
+ "futures-core",
+ "futures-task",
+ "futures-util",
+]
 
 [[package]]
 name = "futures-io"
@@ -790,6 +802,36 @@ dependencies = [
  "http 1.6.0",
  "indexmap 2.15.0",
  "slab",
+ "tokio",
+ "tokio-util",
+ "tracing",
+]
+
+[[package]]
+name = "h3"
+version = "0.0.8"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "10872b55cfb02a821b69dc7cf8dc6a71d6af25eb9a79662bec4a9d016056b3be"
+dependencies = [
+ "bytes",
+ "fastrand",
+ "futures-util",
+ "http 1.6.0",
+ "pin-project-lite",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
+name = "h3-quinn"
+version = "0.0.10"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8b2e732c8d91a74731663ac8479ab505042fbf547b9a207213ab7fbcbfc4f8b4"
+dependencies = [
+ "bytes",
+ "futures",
+ "h3",
+ "quinn",
  "tokio",
  "tokio-util",
  "tracing",
@@ -1425,6 +1467,7 @@ dependencies = [
  "futures-util",
  "http 1.6.0",
  "httparse",
+ "log",
  "memchr",
  "mime",
  "spin",
@@ -1805,6 +1848,7 @@ checksum = "4051e23e9185c255a7e33ef59cdbca87a22d359052eecd22fc6b901fb37d9d11"
 dependencies = [
  "bytes",
  "cfg_aliases",
+ "futures-io",
  "pin-project-lite",
  "quinn-proto",
  "quinn-udp",
@@ -2052,37 +2096,48 @@ dependencies = [
 
 [[package]]
 name = "rocket"
-version = "0.5.4"
+version = "0.6.0-rc.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b994aab1e1d2342ede2ee7a9be3aa18fc9eaa1c819d9a4b83cb6c5899f345bf8"
+checksum = "6ff5d403edb21b629cfc7b980670276b4ec38fce60038ede9b2b763a2bcb7058"
 dependencies = [
  "async-stream",
  "async-trait",
  "binascii",
  "bytes",
+ "cookie",
  "either",
  "figment",
  "futures",
- "http-body-util",
+ "h2 0.4.21",
+ "h3",
+ "h3-quinn",
+ "http 1.6.0",
+ "hyper 1.13.1",
  "hyper-util",
  "indexmap 2.15.0",
- "log",
+ "libc",
  "memchr",
  "multer",
  "num_cpus",
- "parking_lot 0.12.5",
+ "parking_lot 0.13.0",
  "pin-project-lite",
  "ref-cast",
  "rocket_codegen",
  "rocket_http",
+ "rustls 0.23.49",
  "serde",
  "serde_json",
  "state",
  "tempfile",
+ "thread_local",
  "time",
+ "tinyvec",
  "tokio",
+ "tokio-rustls 0.26.6",
  "tokio-stream",
  "tokio-util",
+ "tracing",
+ "tracing-subscriber",
  "ubyte",
  "version_check",
  "yansi",
@@ -2090,13 +2145,14 @@ dependencies = [
 
 [[package]]
 name = "rocket_codegen"
-version = "0.5.4"
+version = "0.6.0-rc.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "45c73d9cca43eac063ffb1e7f6b2ba52c777d8c5e63dbc6268610e3c8e217154"
+checksum = "ca7d4ffd57ef28c198badbabc2d6093fdd63e62ec0713c6024ebdb3b1b6fc1af"
 dependencies = [
  "devise",
  "glob",
  "indexmap 2.15.0",
+ "percent-encoding",
  "proc-macro2",
  "proc-macro2-diagnostics 0.11.0",
  "quote",
@@ -2108,9 +2164,9 @@ dependencies = [
 
 [[package]]
 name = "rocket_dyn_templates"
-version = "0.3.0"
+version = "0.4.0-rc.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "91dd7df9ae124ad3b94c22133254fb0abec1e1365fae25574231800debd7dc94"
+checksum = "75f7f137bafeee76d21d423c5296f55de178cb27d4e70ae2ce53d6bf873d497b"
 dependencies = [
  "normpath",
  "notify",
@@ -2121,29 +2177,22 @@ dependencies = [
 
 [[package]]
 name = "rocket_http"
-version = "0.5.4"
+version = "0.6.0-rc.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e87495dd15914c130bd1f90bba3c53f2b32535fc3b0203bf7a885c1259d973a3"
+checksum = "0cd8b913114f87bdcbfaa4e08b389ae8735055e2abec4f3f203cb5b2b2425cc7"
 dependencies = [
  "cookie",
  "either",
- "futures",
- "h2 0.4.21",
- "http 0.2.12",
- "hyper 1.13.1",
  "indexmap 2.15.0",
- "log",
  "memchr",
  "pear 0.3.0",
  "percent-encoding",
- "pin-project-lite",
  "ref-cast",
  "serde",
- "smallvec",
  "stable-pattern",
  "state",
  "time",
- "tokio",
+ "tinyvec",
  "uncased",
 ]
 
@@ -2205,7 +2254,9 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4f50569e424c72a5b49c9f321ca3ecde65f8eb362d4e4c97d651575eb6bec11f"
 dependencies = [
  "aws-lc-rs",
+ "log",
  "once_cell",
+ "ring",
  "rustls-pki-types",
  "rustls-webpki 0.103.17",
  "subtle",
@@ -2792,6 +2843,7 @@ dependencies = [
  "bytes",
  "libc",
  "mio",
+ "parking_lot 0.12.5",
  "pin-project-lite",
  "signal-hook-registry",
  "socket2 0.6.7",
@@ -3032,6 +3084,7 @@ dependencies = [
  "matchers",
  "nu-ansi-term",
  "once_cell",
+ "parking_lot 0.12.5",
  "regex-automata",
  "sharded-slab",
  "smallvec",

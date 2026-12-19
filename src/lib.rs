@@ -20,8 +20,9 @@ use rocket::fairing::AdHoc;
 use rocket::http::Status;
 use rocket::response::Redirect;
 use rocket::serde::{Deserialize, Serialize};
+use rocket::trace::warn;
 use rocket::{get, routes, Build, Request, Responder, Rocket, State};
-use rocket_dyn_templates::{context, Template};
+use rocket_dyn_templates::{context, Template, Templating};
 
 use crate::backends::Backend;
 
@@ -78,7 +79,7 @@ pub(crate) enum Error {
 
 impl<'r, 'o: 'r> rocket::response::Responder<'r, 'o> for Error {
     fn respond_to(self, _request: &'r Request<'_>) -> rocket::response::Result<'o> {
-        eprintln!("💥 Encountered error: {self}");
+        warn!("💥 Encountered error: {self}");
 
         match self {
             Error::NoRedirectUrlFound => Err(Status::NotFound),
@@ -140,5 +141,6 @@ pub fn setup() -> Rocket<Build> {
     rocket::build()
         .mount("/", routes![get_download, get_feed, get_index])
         .attach(AdHoc::config::<Config>())
-        .attach(Template::fairing())
+        .attach(AdHoc::uri_normalizer())
+        .attach(Templating::new())
 }
