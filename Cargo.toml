@@ -12,8 +12,9 @@ rust-version = "1.85"
 [dependencies]
 async-trait = "0.1.57"
 cached = { version = "4.0.0", features = ["async"] }
-chrono = { version = "0.4.19", features = ["serde"] }
+chrono = "0.4.46"
 enum_dispatch = "0.3.8"
+jiff = "1.1.1"
 mime-db = "1.6.0"
 reqwest = { version = "0.13.0", features = ["json"] }
 rocket = { version = "0.6.0-rc.1", features = ["json"] }

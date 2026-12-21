@@ -2,7 +2,9 @@
 
 use std::path::PathBuf;
 
-use chrono::{DateTime, Utc};
+use jiff::fmt::rfc2822;
+use jiff::tz::TimeZone;
+use jiff::Timestamp;
 use rocket::http::uri::Absolute;
 use rocket::uri;
 use rss::extension::itunes::{
@@ -22,8 +24,7 @@ pub(crate) fn construct(backend_id: &str, config: &Config, channel: Channel) -> 
     let category = CategoryBuilder::default()
         .name(channel.categories.first().cloned().unwrap_or_default())
         .build();
-    let mut last_build =
-        DateTime::from_timestamp(0, 0).expect("Out-of-range seconds or invalid nanoseconds");
+    let mut last_build = Timestamp::default();
     let generator = String::from(concat!(
         env!("CARGO_PKG_NAME"),
         " ",
@@ -57,7 +58,7 @@ pub(crate) fn construct(backend_id: &str, config: &Config, channel: Channel) -> 
         .link(channel.link)
         .description(channel.description)
         .category(category)
-        .last_build_date(Some(last_build.to_rfc2822()))
+        .last_build_date(rfc2822::to_string(&last_build.to_zoned_datetime(TimeZone::UTC)).ok())
         .generator(Some(generator))
         .image(image)
         .items(items)
@@ -74,7 +75,7 @@ fn construct_item(
     backend_id: &str,
     config: &Config,
     item: Item,
-    last_build: &mut DateTime<Utc>,
+    last_build: &mut Timestamp,
 ) -> rss::Item {
     let categories = item
         .categories
@@ -118,7 +119,7 @@ fn construct_item(
         .categories(categories)
         .enclosure(Some(enclosure))
         .guid(Some(guid))
-        .pub_date(Some(item.published_at.to_rfc2822()))
+        .pub_date(rfc2822::to_string(&item.published_at.to_zoned_datetime(TimeZone::UTC)).ok())
         .itunes_ext(Some(itunes_ext))
         .build()
 }

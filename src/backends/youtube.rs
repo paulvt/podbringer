@@ -6,7 +6,9 @@ use std::path::{Path, PathBuf};
 
 use async_trait::async_trait;
 use cached::macros::cached;
-use chrono::{TimeZone, Utc};
+use chrono::Datelike;
+use jiff::civil::date;
+use jiff::tz::TimeZone;
 use reqwest::Url;
 use rocket::futures::StreamExt;
 use ytextract::playlist::video::{Error as YouTubeVideoError, Video as YouTubePlaylistVideo};
@@ -220,11 +222,19 @@ impl From<YouTubeVideoWithStream> for Item {
             .iter()
             .max_by_key(|tn| tn.width * tn.height)
             .map(|tn| tn.url.clone());
-        let timestamp = video
-            .date()
-            .and_hms_opt(12, 0, 0)
-            .expect("Invalid hour, minute and/or second");
-        let published_at = Utc.from_utc_datetime(&timestamp);
+        let publish_date = video.date();
+
+        // Temporary dirty code that still deals with `chrono` until the `ytextract` crate can be
+        // replaced as well.
+        let published_at = date(
+            publish_date.year() as i16,
+            publish_date.month() as i8,
+            publish_date.day() as i8,
+        )
+        .at(12, 0, 0, 0)
+        .to_zoned_datetime(TimeZone::UTC)
+        .expect("valid date")
+        .timestamp();
         // There is no updated at timestamp available, really.
         let updated_at = published_at;
 

@@ -7,7 +7,7 @@ use std::path::{Path, PathBuf};
 
 use async_trait::async_trait;
 use cached::macros::cached;
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use reqwest::Url;
 use rocket::serde::Deserialize;
 use rocket::trace::info;
@@ -164,16 +164,26 @@ pub(crate) struct Cloudcast {
     pub(crate) tags: Vec<Tag>,
 
     /// The time the feed was created.
-    pub(crate) created_time: DateTime<Utc>,
+    #[serde(deserialize_with = "deserialize_rfc3339")]
+    pub(crate) created_time: Timestamp,
 
     /// The time the feed was updated.
-    pub(crate) updated_time: DateTime<Utc>,
+    #[serde(deserialize_with = "deserialize_rfc3339")]
+    pub(crate) updated_time: Timestamp,
 
     /// The original URL of the cloudcast.
     pub(crate) url: Url,
 
     /// The length of the cloudcast (in seconds).
     pub(crate) audio_length: u32,
+}
+
+fn deserialize_rfc3339<'de, D>(deserializer: D) -> Result<Timestamp, D::Error>
+where
+    D: rocket::serde::Deserializer<'de>,
+{
+    let value = String::deserialize(deserializer)?;
+    value.parse().map_err(rocket::serde::de::Error::custom)
 }
 
 /// A Mixcloud cloudcast tag.

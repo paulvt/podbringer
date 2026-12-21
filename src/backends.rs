@@ -8,8 +8,8 @@ use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 
 use async_trait::async_trait;
-use chrono::{DateTime, Utc};
 use enum_dispatch::enum_dispatch;
+use jiff::Timestamp;
 use reqwest::Url;
 
 use crate::{Error, Result};
@@ -111,10 +111,10 @@ pub(crate) struct Item {
     pub(crate) image: Option<Url>,
 
     /// The timestamp the item was published.
-    pub(crate) published_at: DateTime<Utc>,
+    pub(crate) published_at: Timestamp,
 
     /// The timestamp the item was last updated.
-    pub(crate) updated_at: DateTime<Utc>,
+    pub(crate) updated_at: Timestamp,
 }
 
 /// The enclosed media content of an item.
