@@ -204,7 +204,7 @@ dependencies = [
  "cached_proc_macro_types",
  "hashbrown 0.17.2",
  "parking_lot 0.13.0",
- "thiserror 2.0.27",
+ "thiserror 2.0.29",
  "web-time",
 ]
 
@@ -1318,7 +1318,7 @@ dependencies = [
  "jni-sys",
  "log",
  "simd_cesu8",
- "thiserror 2.0.27",
+ "thiserror 2.0.29",
  "windows-link 0.100.0",
 ]
 
@@ -1819,7 +1819,7 @@ dependencies = [
  "rocket",
  "rocket_dyn_templates",
  "rss",
- "thiserror 2.0.27",
+ "thiserror 2.0.29",
  "url",
  "youtube_dl",
  "ytextract",
@@ -1923,7 +1923,7 @@ dependencies = [
  "rustc-hash",
  "rustls 0.23.49",
  "socket2 0.5.10",
- "thiserror 2.0.27",
+ "thiserror 2.0.29",
  "tokio",
  "tracing",
  "web-time",
@@ -1946,7 +1946,7 @@ dependencies = [
  "rustls 0.23.49",
  "rustls-pki-types",
  "slab",
- "thiserror 2.0.27",
+ "thiserror 2.0.29",
  "tinyvec",
  "tracing",
  "web-time",
@@ -2818,11 +2818,11 @@ dependencies = [
 
 [[package]]
 name = "thiserror"
-version = "2.0.27"
+version = "2.0.29"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ea02127266918ef4da7ab8c4599b7fbd21e7bc6627fc2454b9834b3a17cfb7c6"
+checksum = "c1dfcc3ba68cfafb6c61ba4d65260ba1bc77fc3491e9f6f29de85a9f48131259"
 dependencies = [
- "thiserror-impl 2.0.27",
+ "thiserror-impl 2.0.29",
 ]
 
 [[package]]
@@ -2838,9 +2838,9 @@ dependencies = [
 
 [[package]]
 name = "thiserror-impl"
-version = "2.0.27"
+version = "2.0.29"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8affb847cf9e2042115052c2c7103652ebffd3a83225849e2434b0266e7a0e1f"
+checksum = "eadf10195abdb4749cc4199321ffc9da4ec62c481aa6d067817aa9ae5b730a15"
 dependencies = [
  "proc-macro2",
  "quote",
